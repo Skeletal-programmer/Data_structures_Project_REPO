@@ -6,6 +6,9 @@
 #include <sstream>
 #include <limits>
 #include <cctype>
+#include <algorithm>
+#include <functional>
+#include <queue>
 
 struct Flight {
     std::string destination;
@@ -200,6 +203,15 @@ void show_outgoing(const Graph& graph, const std::string& code) {
         std::cout << "Destination: "<< flight.destination<< " | Distance: "<< flight.distance<< " | Cost: " << flight.cost << '\n';
     }
 }
+BfsResult breadth_first(const Graph& graph, int source_index);
+std::vector<int> depth_first(const Graph& graph, int source_index);
+std::vector<int> fewest_flight_route(
+    const Graph& graph,
+    int source_index,
+    int destination_index
+);
+std::vector<AirportCount> count_connections(const Graph& graph);
+void sort_connection_counts(std::vector<AirportCount>& counts);
 
 int main(int argc, char* argv[]) {
     if (argc != 2) {
