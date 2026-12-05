@@ -1,0 +1,7 @@
+AIRPORT ROUTE EXPLORER - WEEK 2
+================================
+Loaded 384 flight records.
+Loaded 166 airports.
+
+Enter origin airport code: Enter destination airport code: 
+ERROR: Origin airport not found.

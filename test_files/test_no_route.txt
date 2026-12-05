@@ -1,0 +1,60 @@
+AIRPORT ROUTE EXPLORER - WEEK 2
+================================
+Loaded 15 flight records.
+Loaded 10 airports.
+
+Enter origin airport code: Enter destination airport code: 
+BFS TRAVERSAL:
+ABC -> BCD -> FGH -> DEF -> HJK -> GHJ -> KLM -> CDE -> JKL
+
+BFS QUEUE TRACE:
+Enqueue ABC
+Dequeue ABC
+Enqueue BCD
+Enqueue FGH
+Dequeue BCD
+Enqueue DEF
+Dequeue FGH
+Enqueue HJK
+Dequeue DEF
+Enqueue GHJ
+Dequeue HJK
+Enqueue KLM
+Dequeue GHJ
+Enqueue CDE
+Dequeue KLM
+Dequeue CDE
+Enqueue JKL
+Dequeue JKL
+
+BFS Parent Table:
+Airport	Parent
+BCD	ABC
+FGH	ABC
+DEF	BCD
+GHJ	DEF
+HJK	FGH
+CDE	GHJ
+JKL	CDE
+KLM	HJK
+
+DFS TRAVERSAL:
+ABC -> BCD -> DEF -> GHJ -> CDE -> JKL -> KLM -> HJK -> FGH
+
+FEWEST-FLIGHT ROUTE:
+NO ROUTE FOUND from ABC to EFG.
+
+AIRPORT CONNECTION RANKING
+Airport	Inbound	Outbound	Total
+CDE	2	2		4
+DEF	3	1		4
+FGH	2	2		4
+GHJ	2	2		4
+HJK	2	2		4
+KLM	2	1		3
+ABC	0	2		2
+BCD	1	1		2
+JKL	1	1		2
+EFG	0	1		1
+
+Program completed.

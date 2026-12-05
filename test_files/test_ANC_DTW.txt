@@ -1,0 +1,281 @@
+AIRPORT ROUTE EXPLORER - WEEK 2
+================================
+Loaded 384 flight records.
+Loaded 166 airports.
+
+Enter origin airport code: Enter destination airport code: 
+BFS TRAVERSAL:
+ANC -> ADQ -> JNU -> MIA -> ORD -> ATL -> DFW -> DTW -> EWR -> MDW -> AFW -> ALB -> BUF -> CWA -> DAY -> IAH -> PIA -> ABY -> AUS -> BGR -> BOS -> BZN -> TPA -> YIP -> LAW -> MOB -> TUL -> FNT -> UIN -> ELP
+
+BFS QUEUE TRACE:
+Enqueue ANC
+Dequeue ANC
+Enqueue ADQ
+Enqueue JNU
+Enqueue MIA
+Enqueue ORD
+Dequeue ADQ
+Dequeue JNU
+Dequeue MIA
+Enqueue ATL
+Enqueue DFW
+Enqueue DTW
+Enqueue EWR
+Enqueue MDW
+Dequeue ORD
+Enqueue AFW
+Enqueue ALB
+Enqueue BUF
+Enqueue CWA
+Enqueue DAY
+Enqueue IAH
+Enqueue PIA
+Dequeue ATL
+Enqueue ABY
+Enqueue AUS
+Enqueue BGR
+Enqueue BOS
+Enqueue BZN
+Enqueue TPA
+Enqueue YIP
+Dequeue DFW
+Enqueue LAW
+Enqueue MOB
+Enqueue TUL
+Dequeue DTW
+Enqueue FNT
+Dequeue EWR
+Dequeue MDW
+Enqueue UIN
+Dequeue AFW
+Dequeue ALB
+Dequeue BUF
+Dequeue CWA
+Dequeue DAY
+Dequeue IAH
+Enqueue ELP
+Dequeue PIA
+Dequeue ABY
+Dequeue AUS
+Dequeue BGR
+Dequeue BOS
+Dequeue BZN
+Dequeue TPA
+Dequeue YIP
+Dequeue LAW
+Dequeue MOB
+Dequeue TUL
+Dequeue FNT
+Dequeue UIN
+Dequeue ELP
+
+BFS Parent Table:
+Airport	Parent
+DTW	MIA
+IAH	ORD
+BOS	ATL
+AFW	ORD
+AUS	ATL
+ATL	MIA
+ALB	ORD
+DAY	ORD
+ORD	ANC
+DFW	MIA
+ADQ	ANC
+JNU	ANC
+MIA	ANC
+ABY	ATL
+BGR	ATL
+BZN	ATL
+EWR	MIA
+MDW	MIA
+TPA	ATL
+YIP	ATL
+BUF	ORD
+MOB	DFW
+CWA	ORD
+ELP	IAH
+LAW	DFW
+TUL	DFW
+FNT	DTW
+UIN	MDW
+PIA	ORD
+
+DFS TRAVERSAL:
+ANC -> ADQ -> JNU -> MIA -> ATL -> ABY -> AUS -> DFW -> BOS -> BGR -> DTW -> EWR -> ORD -> AFW -> ALB -> DAY -> TPA -> BUF -> CWA -> IAH -> ELP -> YIP -> FNT -> TUL -> PIA -> LAW -> MOB -> BZN -> MDW -> UIN
+
+FEWEST-FLIGHT ROUTE:
+ANC -> MIA -> DTW
+Flights required: 2
+Total distance: 5149
+
+AIRPORT CONNECTION RANKING
+Airport	Inbound	Outbound	Total
+ORD	43	10		53
+DFW	46	5		51
+ATL	38	12		50
+DTW	42	5		47
+EWR	27	6		33
+BOS	27	4		31
+TPA	19	7		26
+MIA	12	6		18
+AUS	10	3		13
+IAH	6	6		12
+DAY	9	2		11
+MDW	9	1		10
+SLC	0	10		10
+BUF	5	4		9
+ELP	8	1		9
+MEM	0	9		9
+LAS	0	8		8
+PHL	0	8		8
+RDU	0	8		8
+ALB	3	4		7
+LGA	0	7		7
+MSP	0	7		7
+PHX	0	7		7
+STL	0	7		7
+YIP	5	2		7
+CLE	0	6		6
+CLT	0	6		6
+CMH	0	6		6
+CVG	0	6		6
+DAL	4	2		6
+DCA	0	6		6
+LAX	0	6		6
+OMA	6	0		6
+PIT	0	6		6
+SFO	0	6		6
+BGR	5	0		5
+BWI	0	5		5
+FNT	4	1		5
+IAD	0	5		5
+IND	0	5		5
+JFK	0	5		5
+MCO	0	5		5
+MKE	0	5		5
+MSY	0	5		5
+SEA	0	5		5
+TOL	3	2		5
+AFW	3	1		4
+ANC	0	4		4
+FLL	0	4		4
+LRD	1	3		4
+SJC	0	4		4
+TUL	3	1		4
+BDL	0	3		3
+BHM	0	3		3
+BNA	0	3		3
+BTM	3	0		3
+BZN	2	1		3
+FAT	3	0		3
+GSO	0	3		3
+LBB	0	3		3
+MSN	0	3		3
+PIA	2	1		3
+PVD	0	3		3
+PWM	0	3		3
+RNO	3	0		3
+SAT	0	3		3
+TUS	3	0		3
+ABY	2	0		2
+AGS	1	1		2
+BIL	0	2		2
+BTR	0	2		2
+CAE	0	2		2
+CAK	1	1		2
+CWA	1	1		2
+DBQ	1	1		2
+GRR	0	2		2
+HLN	2	0		2
+HOU	0	2		2
+ICT	0	2		2
+ITO	2	0		2
+JAX	0	2		2
+LAW	2	0		2
+LIT	0	2		2
+MAF	0	2		2
+MOB	2	0		2
+MYR	0	2		2
+OAK	0	2		2
+OKC	0	2		2
+PDX	0	2		2
+RFD	0	2		2
+RIC	0	2		2
+ROC	0	2		2
+SAN	0	2		2
+YKM	2	0		2
+ABE	0	1		1
+ABQ	0	1		1
+ACT	1	0		1
+ACY	0	1		1
+ADQ	1	0		1
+AHN	1	0		1
+ALW	0	1		1
+AMA	0	1		1
+ATW	0	1		1
+AVP	0	1		1
+BFM	0	1		1
+BJI	1	0		1
+BKL	0	1		1
+BMI	0	1		1
+BPT	0	1		1
+BRD	0	1		1
+BTV	0	1		1
+CHS	0	1		1
+CMI	0	1		1
+COU	0	1		1
+CRP	0	1		1
+CSG	0	1		1
+DLH	1	0		1
+DSM	0	1		1
+EAT	0	1		1
+EUG	1	0		1
+EYW	0	1		1
+FSD	0	1		1
+FTW	1	0		1
+FWA	0	1		1
+GEG	0	1		1
+GGG	0	1		1
+GJT	0	1		1
+GNV	0	1		1
+GRB	0	1		1
+GSP	0	1		1
+GTF	0	1		1
+GYY	1	0		1
+HNL	0	1		1
+IDA	0	1		1
+ITH	1	0		1
+JAN	0	1		1
+JNU	1	0		1
+LEX	0	1		1
+LFT	0	1		1
+MBS	0	1		1
+MCI	0	1		1
+MDT	0	1		1
+MGM	0	1		1
+MKG	0	1		1
+MLU	1	0		1
+MQT	0	1		1
+MSO	0	1		1
+MWA	1	0		1
+OGG	0	1		1
+ORH	0	1		1
+PFN	0	1		1
+PNS	0	1		1
+PVU	0	1		1
+ROA	0	1		1
+RST	0	1		1
+SBN	0	1		1
+SGF	0	1		1
+SHV	0	1		1
+SMF	0	1		1
+SNA	0	1		1
+SPS	0	1		1
+SYR	0	1		1
+TVC	0	1		1
+TYS	0	1		1
+UIN	1	0		1
+YUM	1	0		1
+
+Program completed.
