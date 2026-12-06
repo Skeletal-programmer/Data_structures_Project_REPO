@@ -1,10 +1,9 @@
+
 ========== TEST 1: CDE TO KLM ==========
 AIRPORT ROUTE EXPLORER - FINAL PROJECT
 =====================================
 Loaded 15 flight records.
 Loaded 10 airports.
-
-Enter origin airport code: Enter destination airport code:
 BFS TRAVERSAL:
 CDE -> DEF -> JKL -> GHJ -> KLM -> HJK
 
@@ -64,7 +63,6 @@ AIRPORT ROUTE EXPLORER - FINAL PROJECT
 Loaded 15 flight records.
 Loaded 10 airports.
 
-Enter origin airport code: Enter destination airport code:
 BFS TRAVERSAL:
 ABC -> BCD -> FGH -> DEF -> HJK -> GHJ -> KLM -> CDE -> JKL
 
@@ -129,7 +127,6 @@ AIRPORT ROUTE EXPLORER - FINAL PROJECT
 Loaded 15 flight records.
 Loaded 10 airports.
 
-Enter origin airport code: Enter destination airport code:
 BFS TRAVERSAL:
 CDE -> DEF -> JKL -> GHJ -> KLM -> HJK
 
@@ -189,7 +186,6 @@ AIRPORT ROUTE EXPLORER - FINAL PROJECT
 Loaded 15 flight records.
 Loaded 10 airports.
 
-Enter origin airport code: Enter destination airport code:
 ERROR: Origin airport not found.
 
 Enter origin airport code: Enter destination airport code:
@@ -252,7 +248,6 @@ AIRPORT ROUTE EXPLORER - FINAL PROJECT
 Loaded 15 flight records.
 Loaded 10 airports.
 
-Enter origin airport code: Enter destination airport code:
 BFS TRAVERSAL:
 CDE -> DEF -> JKL -> GHJ -> KLM -> HJK
 
