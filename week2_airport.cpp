@@ -697,112 +697,128 @@ public:
 
 // Main Program
 
+
 int main(int argc, char* argv[]) {
     AirportGraph graph;
 
     string filename = (argc > 1) ? argv[1] : "airports.csv";
-    cout << "AIRPORT ROUTE EXPLORER - WEEK 2\n";
-    cout << "================================\n";
+
+    cout << "AIRPORT ROUTE EXPLORER - FINAL PROJECT\n";
+    cout << "=====================================\n";
 
     if (!graph.loadCSV(filename)) {
         cout << "Unable to load airport dataset.\n";
         return 1;
     }
 
-    string originCode;
-    string destinationCode;
+    // Allows multiple route queries in one execution
+    while (true) {
+        string originCode;
+        string destinationCode;
 
-    cout << "\nEnter origin airport code: ";
-    cin >> originCode;
+        cout << "\nEnter origin airport code: ";
 
-    cout << "Enter destination airport code: ";
-    cin >> destinationCode;
-
-    int start = graph.findAirport(originCode);
-    int destination = graph.findAirport(destinationCode);
-
-    if (start == -1) {
-        cout << "\nERROR: Origin airport not found.\n";
-        return 0;
-    }
-
-    if (destination == -1) {
-        cout << "\nERROR: Destination airport not found.\n";
-        return 0;
-    }
-
-    // BFS
-    vector<int> parent;
-    vector<string> queueTrace;
-
-    vector<int> bfsOrder = graph.BFS(
-        start,
-        parent,
-        queueTrace
-    );
-
-    graph.printTraversal("BFS TRAVERSAL", bfsOrder);
-    graph.printQueueTrace(queueTrace);
-    graph.printParents(parent);
-
-    // DFS
-    vector<int> dfsOrder = graph.DFS(start);
-
-    graph.printTraversal("DFS TRAVERSAL", dfsOrder);
-
-    // Fewest-flight route
-    vector<int> route = graph.reconstructRoute(
-        start,
-        destination,
-        parent
-    );
-
-    cout << "\nFEWEST-FLIGHT ROUTE:\n";
-
-    if (route.empty()) {
-        cout << "NO ROUTE FOUND from "
-             << originCode << " to " << destinationCode << ".\n";
-    } else {
-        for (size_t i = 0; i < route.size(); i++) {
-            cout << graph.airportCode(route[i]);
-
-            if (i + 1 < route.size()) {
-                cout << " -> ";
-            }
+        if (!(cin >> originCode)) {
+            break;
         }
 
-        cout << "\nFlights required: " << route.size() - 1;
-        cout << "\nTotal distance: " << graph.routeDistance(route) << "\n";
-    }
+        cout << "Enter destination airport code: ";
 
-    
-    // Least-dist route using Dijkstra
-    int shortestDistance;
-    vector<int> shortestRoute = graph.Dijkstra(start,destination,shortestDistance);
-
-    cout << "\nLEAST-DISTANCE ROUTE (DIJKSTRA):\n";
-
-    if (shortestRoute.empty()) {
-        cout << "NO ROUTE from "
-             << originCode << " to " << destinationCode << ".\n";
-    } else {
-        for (size_t i = 0; i < shortestRoute.size(); i++) {
-            cout << graph.airportCode(shortestRoute[i]);
-
-            if (i + 1 < shortestRoute.size()) {
-                cout << " -> ";
-            }
+        if (!(cin >> destinationCode)) {
+            cout << "\nIncomplete route request.\n";
+            break;
         }
 
-        cout << "\nFlights required: " << shortestRoute.size() - 1;
+        int start = graph.findAirport(originCode);
+        int destination = graph.findAirport(destinationCode);
 
-        cout << "\nTotal distance: " << shortestDistance << "\n";
+        // Invalid origin= report error & ask again
+        if (start == -1) {
+            cout << "\nERROR: Origin airport not found.\n";
+            continue;
+        }
+
+        // Invalid destination = report error &ask again
+        if (destination == -1) {
+            cout << "\nERROR: Destination airport not found.\n";
+            continue;
+        }
+
+        // BFS
+        vector<int> parent;
+        vector<string> queueTrace;
+
+        vector<int> bfsOrder = graph.BFS(
+            start,
+            parent,
+            queueTrace
+        );
+
+        graph.printTraversal("BFS TRAVERSAL", bfsOrder);
+        graph.printQueueTrace(queueTrace);
+        graph.printParents(parent);
+
+        // DFS
+        vector<int> dfsOrder = graph.DFS(start);
+
+        graph.printTraversal("DFS TRAVERSAL", dfsOrder);
+
+        // Fewest-flight route
+        vector<int> route = graph.reconstructRoute(
+            start,
+            destination,
+            parent
+        );
+
+        cout << "\nFEWEST-FLIGHT ROUTE:\n";
+
+        if (route.empty()) {
+            cout << "NO ROUTE FOUND from "
+                 << originCode << " to " << destinationCode << ".\n";
+        } else {
+            for (size_t i = 0; i < route.size(); i++) {
+                cout << graph.airportCode(route[i]);
+
+                if (i + 1 < route.size()) {
+                    cout << " -> ";
+                }
+            }
+
+            cout << "\nFlights required: " << route.size() - 1;
+            cout << "\nTotal distance: "
+                 << graph.routeDistance(route) << "\n";
+        }
+
+        // Least-distance route using Dijkstra
+        int shortestDistance;
+
+        vector<int> shortestRoute = graph.Dijkstra(
+            start,
+            destination,
+            shortestDistance
+        );
+
+        cout << "\nLEAST-DISTANCE ROUTE (DIJKSTRA):\n";
+
+        if (shortestRoute.empty()) {
+            cout << "NO ROUTE from "
+                 << originCode << " to " << destinationCode << ".\n";
+        } else {
+            for (size_t i = 0; i < shortestRoute.size(); i++) {
+                cout << graph.airportCode(shortestRoute[i]);
+
+                if (i + 1 < shortestRoute.size()) {
+                    cout << " -> ";
+                }
+            }
+
+            cout << "\nFlights required: " << shortestRoute.size() - 1;
+            cout << "\nTotal distance: " << shortestDistance << "\n";
+        }
     }
-
 
     // Connection ranking
     graph.printRanking();
-
     cout << "\nProgram completed.\n";
 
     return 0;
