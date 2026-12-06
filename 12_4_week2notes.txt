@@ -1,2 +1,7 @@
 12/4: I implemented Breadth first search using a custom FIFO queue which traverses the airport graph. I also added enqueue-time visited tracking and parent links.
 I also tested using a csv file small_test.csv for BFS and DFS
+
+
+12/5: Implemented ranking-tie list and also tested it with gjcof@The_Maker UCRT64 /c/Users/gjcof/Downloads/Data_structures_Project_REPO-main/Data_structures_Project_REPO-main
+
+(This was also the test I used for full implementation testing and report)
