@@ -775,6 +775,31 @@ int main(int argc, char* argv[]) {
         cout << "\nTotal distance: " << graph.routeDistance(route) << "\n";
     }
 
+    
+    // Least-dist route using Dijkstra
+    int shortestDistance;
+    vector<int> shortestRoute = graph.Dijkstra(start,destination,shortestDistance);
+
+    cout << "\nLEAST-DISTANCE ROUTE (DIJKSTRA):\n";
+
+    if (shortestRoute.empty()) {
+        cout << "NO ROUTE from "
+             << originCode << " to " << destinationCode << ".\n";
+    } else {
+        for (size_t i = 0; i < shortestRoute.size(); i++) {
+            cout << graph.airportCode(shortestRoute[i]);
+
+            if (i + 1 < shortestRoute.size()) {
+                cout << " -> ";
+            }
+        }
+
+        cout << "\nFlights required: " << shortestRoute.size() - 1;
+
+        cout << "\nTotal distance: " << shortestDistance << "\n";
+    }
+
+
     // Connection ranking
     graph.printRanking();
 
