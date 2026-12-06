@@ -606,6 +606,71 @@ public:
             }
         }
     }
+    
+    // Dijkstra: shortest-distance route
+    vector<int> Dijkstra(int start,
+                         int destination,
+                         int& shortestDistance) const {
+
+        const int INF = numeric_limits<int>::max();
+
+        vector<int> distances(airports.size(), INF);
+        vector<int> parent(airports.size(), -1);
+
+        AirportMinHeap heap;
+
+        // Start with fresh search state
+        distances[start] = 0;
+        heap.insert({start, 0}, airports);
+
+        while (!heap.empty()) {
+            HeapEntry current = heap.removeMin(airports);
+
+            int airport = current.airport;
+            int currentDistance = current.distance;
+
+            // Ignore outdated heap entries
+            if (currentDistance != distances[airport]) {
+                continue;
+            }
+
+            // Stop only when destination removed as min
+            if (airport == destination) {
+                break;
+            }
+
+            // Outgoing flights already alphabetically ordered
+            for (const Flight& flight : airports[airport].outgoing) {
+                int next = flight.destination;
+
+                // Prevent int overflow
+                if (currentDistance > INF - flight.distance) {
+                    continue;
+                }
+
+                int newDistance = currentDistance + flight.distance;
+
+                // Update only when strictly shorter
+                if (newDistance < distances[next]) {
+                    distances[next] = newDistance;
+                    parent[next] = airport;
+
+                    heap.insert({next, newDistance}, airports);
+                }
+            }
+        }
+
+        shortestDistance = distances[destination];
+
+        if (shortestDistance == INF) {
+            return {};
+        }
+
+        return reconstructRoute(start, destination, parent);
+    }
+
+
+
 
     void printRanking() const {
         vector<int> ranking = rankedAirports();
@@ -707,8 +772,7 @@ int main(int argc, char* argv[]) {
         }
 
         cout << "\nFlights required: " << route.size() - 1;
-        cout << "\nTotal distance: "
-             << graph.routeDistance(route) << "\n";
+        cout << "\nTotal distance: " << graph.routeDistance(route) << "\n";
     }
 
     // Connection ranking
