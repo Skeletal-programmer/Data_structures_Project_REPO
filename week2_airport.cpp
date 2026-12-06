@@ -56,6 +56,91 @@ public:
     }
 };
 
+
+// Custom binary min-heap for Dijikstra
+struct HeapEntry {
+    int airport;
+    int distance;
+};
+
+class AirportMinHeap {
+private:
+    vector<HeapEntry> items;
+
+    // Smaller distance first; alphabetical airport code on ties
+    bool comesBefore(const HeapEntry& a, const HeapEntry& b,const vector<Airport>& airports) const {
+        if (a.distance != b.distance) {
+            return a.distance < b.distance;
+        }
+
+        return airports[a.airport].code <
+               airports[b.airport].code;
+    }
+
+    void siftUp(int index, const vector<Airport>& airports) {
+        while (index > 0) {
+            int parent = (index - 1) / 2;
+
+            if (!comesBefore(items[index], items[parent], airports)) {
+                break;
+            }
+
+            swap(items[index], items[parent]);
+            index = parent;
+        }
+    }
+
+    void siftDown(int index, const vector<Airport>& airports) {
+        int size = static_cast<int>(items.size());
+
+        while (true) {
+            int left = 2 * index + 1;
+            int right = 2 * index + 2;
+            int smallest = index;
+
+            if (left < size &&
+                comesBefore(items[left], items[smallest], airports)) {
+                smallest = left;
+            }
+
+            if (right < size &&
+                comesBefore(items[right], items[smallest], airports)) {
+                smallest = right;
+            }
+
+            if (smallest == index) {
+                break;
+            }
+
+            swap(items[index], items[smallest]);
+            index = smallest;
+        }
+    }
+
+public:
+    bool empty() const {
+        return items.empty();
+    }
+
+    void insert(const HeapEntry& entry,
+                const vector<Airport>& airports) {
+        items.push_back(entry);
+        siftUp(static_cast<int>(items.size()) - 1, airports);
+    }
+    HeapEntry removeMin(const vector<Airport>& airports) {
+        HeapEntry minimum = items.front();
+
+        items[0] = items.back();
+        items.pop_back();
+
+        if (!items.empty()) {
+            siftDown(0, airports);
+        }
+        return minimum;
+    }
+};
+
+
 // CSV helpers
 
 string trim(const string& value) {
