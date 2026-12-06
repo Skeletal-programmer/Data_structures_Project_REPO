@@ -1,4 +1,0 @@
-12/4: Implemented a custom binary min-hip to store entries using vectors, 
-      added Dijkstra's shortest path algorithm, 
-      and added parent tracking so I could do route reconstruction.
-      I also added neighbor ordering, Route handling, and search state.
